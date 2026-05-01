@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sticky header is h-16 (64px) on mobile, h-20 (80px) on md+. The +1rem
+       breathing room keeps the section eyebrow visible after anchor jumps. */
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-cream text-ink antialiased font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    @apply text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  /* Decorative ornament: a thin centered glyph between two hairlines.
+     Used as a section divider so the page reads as edited/typeset rather
+     than a stack of generic content boxes. */
+  .ornament {
+    @apply flex items-center gap-3 text-gold/80;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    @apply h-px flex-1 bg-rule;
+  }
+}
